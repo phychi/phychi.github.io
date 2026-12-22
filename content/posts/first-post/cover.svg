@@ -16,13 +16,35 @@
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
   <rect width="1200" height="630" fill="url(#grid)"/>
-  <g fill="none" stroke="#ffffff" stroke-linecap="round">
-    <path d="M-40 420C110 300 260 300 410 420S710 540 860 420 1160 300 1300 420" stroke-opacity="0.6" stroke-width="4"/>
-    <path d="M-40 470C110 350 260 350 410 470S710 590 860 470 1160 350 1300 470" stroke-opacity="0.32" stroke-width="3"/>
-    <path d="M-40 520C110 400 260 400 410 520S710 640 860 520 1160 400 1300 520" stroke-opacity="0.16" stroke-width="3"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="5">
+    <path d="M0 354h66" stroke-opacity="0.6"/>
+    <path d="M0 426h66" stroke-opacity="0.6"/>
+    <path d="M0 372C360 372 600 270 1200 204" stroke-opacity="0.5"/>
+    <path d="M0 384C360 384 660 336 1200 300" stroke-opacity="0.35"/>
+    <path d="M0 390C360 390 780 378 1200 396" stroke-opacity="0.6"/>
+    <path d="M0 396C360 396 660 444 1200 480" stroke-opacity="0.35"/>
+    <path d="M0 408C360 408 600 510 1200 576" stroke-opacity="0.5"/>
   </g>
-  <g fill="#ffffff" fill-opacity="0.55">
-    <circle cx="410" cy="420" r="6"/>
-    <circle cx="860" cy="420" r="6"/>
+  <g fill="#ffffff" fill-opacity="0.75">
+    <circle cx="304.6" cy="339.2" r="6.6"/>
+    <circle cx="531.7" cy="316.2" r="4.8"/>
+    <circle cx="796.6" cy="254.4" r="8.4"/>
+    <circle cx="1062.7" cy="229.5" r="6.0"/>
+    <circle cx="232.1" cy="383.7" r="5.4"/>
+    <circle cx="465.9" cy="353.7" r="7.8"/>
+    <circle cx="684.0" cy="350.8" r="4.8"/>
+    <circle cx="972.2" cy="312.3" r="7.2"/>
+    <circle cx="397.5" cy="381.4" r="7.8"/>
+    <circle cx="638.5" cy="392.1" r="5.4"/>
+    <circle cx="823.6" cy="377.8" r="9.0"/>
+    <circle cx="1048.9" cy="393.7" r="6.0"/>
+    <circle cx="273.9" cy="413.7" r="4.8"/>
+    <circle cx="510.1" cy="416.5" r="7.2"/>
+    <circle cx="733.0" cy="450.1" r="6.0"/>
+    <circle cx="1044.9" cy="461.4" r="8.4"/>
+    <circle cx="334.4" cy="428.9" r="7.2"/>
+    <circle cx="576.2" cy="488.7" r="5.4"/>
+    <circle cx="851.2" cy="524.2" r="7.8"/>
+    <circle cx="1112.6" cy="571.8" r="4.8"/>
   </g>
 </svg>

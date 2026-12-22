@@ -1,5 +1,5 @@
 baseURL: https://phychi.github.io/
-title: Phychi 的博客
+title: 找雪花暖手的博客
 theme: PaperMod
 locale: zh-cn
 defaultContentLanguage: zh
@@ -13,8 +13,8 @@ pagination:
 
 params:
   env: production
-  description: Phychi 的个人博客
-  author: phychi
+  description: 找雪花暖手的个人博客
+  author: 找雪花暖手
   defaultTheme: auto
   ShowReadingTime: true
   ShowShareButtons: true
@@ -26,7 +26,7 @@ params:
   UseHugoToc: true
 
   homeInfoParams:
-    Title: "你好，我是 Phychi 👋"
+    Title: "你好，这里是找雪花暖手 👋"
     Content: "这里记录学习、思考与生活。"
     # ImageUrl: "/avatar.webp"   # 可选：首页问候区的头像，图片放 static/ 下
 

@@ -1,4 +1,4 @@
-# Phychi 的博客
+# 找雪花暖手的博客
 
 使用 Hugo（extended）和 PaperMod 主题构建的静态博客，通过 GitHub Pages 发布。
 

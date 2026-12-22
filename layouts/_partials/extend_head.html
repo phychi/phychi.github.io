@@ -1,3 +1,6 @@
+{{- /* 矢量图标：支持 SVG favicon 的浏览器用它，其余走主题引用的 ico 和 png */ -}}
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+
 {{- /* 公式：正文里出现 \(...\) / \[...\] / $$...$$ / $...$ 时自动加载 KaTeX。
        也可以在文章 front matter 里写 math: true 强制开启、math: false 强制关闭。
        KaTeX 0.19.1 自托管在 static/vendor/katex/，升级方法见 README。 */ -}}

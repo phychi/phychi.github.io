@@ -305,8 +305,8 @@ samp {
     box-shadow: var(--shadow);
 }
 
-/* 右下角的装饰波形 */
-.home-hero-wave {
+/* 右下角的装饰：喷口流线 + 颗粒 */
+.home-hero-flow {
     position: absolute;
     right: -20px;
     bottom: -10px;
@@ -314,7 +314,7 @@ samp {
     max-width: 60%;
     height: auto;
     color: var(--accent);
-    opacity: 0.22;
+    opacity: 0.26;
     pointer-events: none;
 }
 
