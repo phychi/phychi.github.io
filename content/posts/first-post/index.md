@@ -11,7 +11,10 @@ tags:
 draft: false
 ShowToc: true
 TocOpen: false
-comments: false
+comments: true
+cover:
+  image: cover.svg
+  alt: "示例封面：青色渐变背景上的波形曲线"
 ---
 
 ## 你好，世界
@@ -29,5 +32,15 @@ content/posts/文章名称/
 ├── index.md
 └── 图片.webp
 ```
+
+## 公式
+
+正文里出现公式就会自动渲染。行内公式用 `\(...\)`，例如傅里叶导热定律 \(q = -k\nabla T\)；独立公式用 `$$...$$`：
+
+$$
+\frac{\partial T}{\partial t} = \alpha \nabla^2 T
+$$
+
+行内也可以写 `$...$`，不过正文里如果出现两个美元符号（比如价格）会被当成公式，所以更推荐 `\(...\)`。
 
 这篇文章只是示例，可以删除，也可以把它改成真正的第一篇文章。

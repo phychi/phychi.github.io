@@ -28,6 +28,7 @@ params:
   homeInfoParams:
     Title: "你好，我是 Phychi 👋"
     Content: "这里记录学习、思考与生活。"
+    # ImageUrl: "/avatar.webp"   # 可选：首页问候区的头像，图片放 static/ 下
 
   assets:
     favicon: "/favicon.ico"
@@ -35,12 +36,24 @@ params:
     favicon32x32: "/favicon-32x32.png"
     apple_touch_icon: "/apple-touch-icon.png"
     safari_pinned_tab: "/safari-pinned-tab.svg"
+    theme_color: "#0f766e"
 
   socialIcons:
     - name: github
       url: https://github.com/phychi
     - name: rss
       url: index.xml
+
+  # 评论（giscus）：填好 repoId 和 categoryId 后，comments: true 的文章会显示评论区。
+  # 这两个 ID 要在 GitHub 上开启 Discussions 并安装 giscus 后，从 giscus.app 获取，步骤见 README。
+  comments:
+    giscus:
+      repo: phychi/phychi.github.io
+      repoId: R_kgDOVpUN2A
+      category: General
+      categoryId: ""
+      mapping: pathname
+      lang: zh-CN
 
   fuseOpts:
     isCaseSensitive: false
@@ -94,3 +107,20 @@ markup:
   goldmark:
     renderer:
       unsafe: false
+    # 让公式原样穿过 Markdown（否则公式里的 * 和 _ 会被当成强调），KaTeX 在浏览器里渲染
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - - "\\["
+              - "\\]"
+            - - "$$"
+              - "$$"
+          inline:
+            - - "$$"
+              - "$$"
+            - - "\\("
+              - "\\)"
+            - - "$"
+              - "$"

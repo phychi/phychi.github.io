@@ -1,0 +1,89 @@
+{{- define "main" }}
+
+{{- /* 首页问候区：文案来自 hugo.yml 的 homeInfoParams，可选 ImageUrl 放头像 */ -}}
+{{- with site.Params.homeInfoParams }}
+<section class="home-hero">
+    {{- with .ImageUrl }}
+    <img class="home-hero-avatar" src="{{ . | absURL }}" alt="" width="88" height="88">
+    {{- end }}
+    <div class="home-hero-body">
+        <h1>{{ .Title | markdownify }}</h1>
+        <div class="home-hero-content md-content">
+            {{ .Content | $.Page.RenderString (dict "display" "block") }}
+        </div>
+        {{- partial "social_icons.html" (dict "align" .AlignSocialIconsTo) }}
+    </div>
+    <svg class="home-hero-wave" viewBox="0 0 400 160" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3">
+            <path d="M-20 80C40 20 100 20 160 80S280 140 340 80 440 20 460 40" />
+            <path d="M-20 110C40 50 100 50 160 110S280 170 340 110 440 50 460 70" />
+            <path d="M-20 140C40 80 100 80 160 140S280 200 340 140 440 80 460 100" />
+        </g>
+    </svg>
+</section>
+{{- end }}
+
+{{- /* 文章列表：取数规则与主题 list.html 一致（mainSections + hiddenInHomeList） */ -}}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
+{{- $paginator := .Paginate $pages }}
+
+<section class="home-posts">
+    <header class="home-section-header">
+        <h2>最近文章</h2>
+        {{- with site.GetPage "/archives" }}
+        <a href="{{ .RelPermalink }}">全部归档 →</a>
+        {{- end }}
+    </header>
+
+    {{- range $paginator.Pages }}
+    <article class="post-entry">
+        {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
+        {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
+        <header class="entry-header">
+            <h2 class="entry-hint-parent">
+                {{- .Title }}
+                {{- if .Draft }}
+                <span class="entry-draft" title="草稿">草稿</span>
+                {{- end }}
+            </h2>
+        </header>
+        {{- if (ne (.Param "hideSummary") true) }}
+        <div class="entry-content">
+            <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+        </div>
+        {{- end }}
+        {{- if not (.Param "hideMeta") }}
+        <footer class="entry-footer">
+            {{- partial "post_meta.html" . -}}
+        </footer>
+        {{- end }}
+        <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+    </article>
+    {{- end }}
+
+    {{- if gt $paginator.TotalPages 1 }}
+    <footer class="page-footer">
+        <nav class="pagination">
+            {{- if $paginator.HasPrev }}
+            <a class="prev" href="{{ $paginator.Prev.URL | absURL }}">
+                «&nbsp;{{ i18n "prev_page" }}&nbsp;
+                {{- if (.Param "ShowPageNums") }}
+                {{- sub $paginator.PageNumber 1 }}/{{ $paginator.TotalPages }}
+                {{- end }}
+            </a>
+            {{- end }}
+            {{- if $paginator.HasNext }}
+            <a class="next" href="{{ $paginator.Next.URL | absURL }}">
+                {{ i18n "next_page" }}&nbsp;
+                {{- if (.Param "ShowPageNums") }}
+                {{- add 1 $paginator.PageNumber }}/{{ $paginator.TotalPages }}
+                {{- end }}&nbsp;»
+            </a>
+            {{- end }}
+        </nav>
+    </footer>
+    {{- end }}
+</section>
+
+{{- end }}

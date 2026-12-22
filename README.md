@@ -53,7 +53,7 @@ hugo server -D
 hugo new content --kind posts "posts/文章名称/index.md"
 ```
 
-生成的 `content/posts/文章名称/index.md` 默认 `draft: true`，写完把 `draft` 改成 `false` 才会正式发布。默认字段来自 `archetypes/posts.md`，可以在那里预设分类、标签等。
+生成的 `content/posts/文章名称/index.md` 默认 `draft: true`，写完把 `draft` 改成 `false` 才会正式发布。默认字段来自 `archetypes/posts.md`，可以在那里预设分类、标签等；目前预设了 `comments: true` 和一组空的 `cover` 字段（见下面的"文章封面"）。
 
 文章图片放在 `index.md` 同一目录，通过相对路径引用：
 
@@ -66,10 +66,60 @@ hugo new content --kind posts "posts/文章名称/index.md"
 | 想改什么 | 改哪里 |
 | --- | --- |
 | 站点标题、简介、首页问候语、导航菜单、社交链接 | `hugo.yml` |
+| 配色、字体、卡片样式 | `assets/css/extended/custom.css` |
+| 首页布局（问候区 + 文章列表） | `layouts/home.html` |
+| 公式的加载规则 | `layouts/_partials/extend_head.html` |
+| 评论 | `layouts/_partials/comments.html` 和 `hugo.yml` 的 `params.comments` |
 | 关于页内容 | `content/about/_index.md` |
 | 示例文章（可删除或改写） | `content/posts/first-post/index.md` |
 | 新文章的默认字段 | `archetypes/posts.md` |
 | 部署流程与 Hugo 版本 | `.github/workflows/hugo.yml` |
+
+## 定制
+
+下面这些文件都在仓库根目录，同名时优先于主题里的文件。**不要直接改 `themes/PaperMod/`**：它是 git 子模块，改动提交不到站点仓库，更新主题时也会丢。
+
+### 样式
+
+`assets/css/extended/custom.css` 会被主题自动加载。第 1 节是变量，改 `--accent`（强调色）、`--page-bg`（列表页背景）、`--main-width`（正文宽度）就能换整体观感；深色模式在 `:root[data-theme="dark"]` 里另设一套。
+
+### 首页
+
+`layouts/home.html` 只接管首页，分类、标签等列表页仍用主题的模板。问候文案来自 `hugo.yml` 的 `homeInfoParams`；想加头像，把图片放进 `static/`，然后取消 `ImageUrl` 那行的注释并改成路径。
+
+### 文章封面
+
+把图片放在文章目录里（和 `index.md` 一起），front matter 写：
+
+```yaml
+cover:
+  image: cover.webp      # 同目录下的文件名
+  alt: "图片说明"
+  caption: ""            # 文章页头图下方的小字，可留空
+  hiddenInList: false    # true 则列表页不显示
+  hiddenInSingle: false  # true 则文章页不显示
+```
+
+列表页会在卡片右侧显示 16:10 的缩略图，文章页显示为头图。`content/posts/first-post/cover.svg` 是一张占位图，可以删。
+
+### 公式
+
+KaTeX 0.19.1 自托管在 `static/vendor/katex/`（只保留了 woff2 字体），由 `layouts/_partials/extend_head.html` 加载：正文里出现 `\(...\)`、`\[...\]`、`$$...$$` 或 `$...$` 时才加载，其他页面不加载。
+
+- 行内推荐用 `\(...\)`。`$...$` 也支持，但同一段里出现两个美元符号（比如价格）会被当成公式。
+- 带 mhchem 扩展，可以用 `\ce{}` 和 `\pu{}` 写化学式和单位。
+- front matter 写 `math: true` 强制加载，`math: false` 强制不加载。
+- 升级 KaTeX：把 `static/vendor/katex/` 里的文件换成新版 `dist/` 下的 `katex.min.css`、`katex.min.js`、`contrib/auto-render.min.js`、`contrib/mhchem.min.js` 和 `fonts/*.woff2`。
+
+### 评论
+
+评论用 [giscus](https://giscus.app/zh-CN)（GitHub Discussions），代码在 `layouts/_partials/comments.html`，文章 front matter 里 `comments: true` 才显示。**目前还没生效**，需要你在 GitHub 上做三步：
+
+1. 仓库 Settings → General → Features，勾选 Discussions。
+2. 打开 <https://github.com/apps/giscus>，点 Install，安装到 `phychi/phychi.github.io`。
+3. 打开 <https://giscus.app/zh-CN>，填入仓库 `phychi/phychi.github.io`，选好分类（默认是 General），页面下方会给出 `data-repo-id` 和 `data-category-id`，把它们填进 `hugo.yml` 的 `params.comments.giscus.repoId` 和 `categoryId`。
+
+填好后评论区会跟随站点的深浅色切换。配置完成前，本地预览（`hugo server`）会在文章底部显示一段提示，线上不会显示。
 
 ## 发布
 

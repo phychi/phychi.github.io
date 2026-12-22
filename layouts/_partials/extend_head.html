@@ -1,0 +1,25 @@
+{{- /* 公式：正文里出现 \(...\) / \[...\] / $$...$$ / $...$ 时自动加载 KaTeX。
+       也可以在文章 front matter 里写 math: true 强制开启、math: false 强制关闭。
+       KaTeX 0.19.1 自托管在 static/vendor/katex/，升级方法见 README。 */ -}}
+{{- $math := .Param "math" }}
+{{- $explicitOff := and (isset .Params "math") (not .Params.math) }}
+{{- if and (not $explicitOff) (or $math (findRE `\\\(|\\\[|\$\$` .Content)) }}
+<link rel="stylesheet" href="{{ "vendor/katex/katex.min.css" | relURL }}">
+<script defer src="{{ "vendor/katex/katex.min.js" | relURL }}"></script>
+<script defer src="{{ "vendor/katex/mhchem.min.js" | relURL }}"></script>
+<script defer src="{{ "vendor/katex/auto-render.min.js" | relURL }}"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (typeof renderMathInElement !== "function") return;
+        renderMathInElement(document.body, {
+            delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "\\[", right: "\\]", display: true },
+                { left: "\\(", right: "\\)", display: false },
+                { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+        });
+    });
+</script>
+{{- end }}

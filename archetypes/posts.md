@@ -8,5 +8,9 @@ tags: []
 draft: true
 ShowToc: true
 TocOpen: false
-comments: false
+comments: true
+cover:
+  image: ""
+  alt: ""
+  caption: ""
 ---

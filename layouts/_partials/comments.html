@@ -1,0 +1,56 @@
+{{- /* 评论：giscus（GitHub Discussions）。
+       文章 front matter 里 comments: true 才会显示。
+       配置在 hugo.yml 的 params.comments.giscus，填好 repoId 和 categoryId 后生效。 */ -}}
+{{- $giscus := site.Params.comments.giscus }}
+{{- if and $giscus $giscus.repo $giscus.repoId $giscus.categoryId }}
+<div class="giscus-comments">
+    <script id="giscus-script" src="https://giscus.app/client.js"
+        data-repo="{{ $giscus.repo }}"
+        data-repo-id="{{ $giscus.repoId }}"
+        data-category="{{ $giscus.category | default "General" }}"
+        data-category-id="{{ $giscus.categoryId }}"
+        data-mapping="{{ $giscus.mapping | default "pathname" }}"
+        data-strict="{{ $giscus.strict | default "0" }}"
+        data-reactions-enabled="{{ $giscus.reactionsEnabled | default "1" }}"
+        data-emit-metadata="0"
+        data-input-position="{{ $giscus.inputPosition | default "top" }}"
+        data-theme="preferred_color_scheme"
+        data-lang="{{ $giscus.lang | default "zh-CN" }}"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+    </script>
+    <script>
+        (function () {
+            // 让评论区跟随站点的深浅色切换（主题把当前主题写在 html[data-theme] 上）
+            function currentTheme() {
+                return document.documentElement.dataset.theme === "dark" ? "transparent_dark" : "light";
+            }
+
+            var script = document.getElementById("giscus-script");
+            if (script) script.setAttribute("data-theme", currentTheme());
+
+            var toggle = document.getElementById("theme-toggle");
+            if (toggle) {
+                toggle.addEventListener("click", function () {
+                    // 切换按钮的脚本先改 data-theme，这里等它改完再通知 giscus
+                    requestAnimationFrame(function () {
+                        var frame = document.querySelector("iframe.giscus-frame");
+                        if (frame && frame.contentWindow) {
+                            frame.contentWindow.postMessage(
+                                { giscus: { setConfig: { theme: currentTheme() } } },
+                                "https://giscus.app"
+                            );
+                        }
+                    });
+                });
+            }
+        })();
+    </script>
+</div>
+{{- else if not hugo.IsProduction }}
+<p class="comments-hint">
+    评论未配置：按 README 在 GitHub 上开启 Discussions 并安装 giscus 后，把 <code>repoId</code> 和
+    <code>categoryId</code> 填进 <code>hugo.yml</code> 的 <code>params.comments.giscus</code>。这只在本地预览时显示。
+</p>
+{{- end }}

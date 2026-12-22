@@ -1,0 +1,480 @@
+/* ============================================================
+   站点样式定制（PaperMod）
+   主题会自动加载 assets/css/extended/ 下的 CSS，并拼在自带样式之后。
+   想调配色、宽度、圆角，优先改第 1 节的变量。
+   ============================================================ */
+
+/* ---------- 1. 变量 ---------- */
+:root {
+    /* 版式：导航与正文同宽，左右边缘对齐 */
+    --main-width: 760px;
+    --nav-width: 760px;
+    --radius: 12px;
+
+    /* 背景与文字（浅色） */
+    --theme: #fcfbf8;
+    --page-bg: #f4f2ec;
+    --entry: #ffffff;
+    --primary: #1f2328;
+    --secondary: #646b73;
+    --tertiary: #d6d3c9;
+    --content: #2b2f33;
+    --border: #e6e3da;
+    --code-bg: #f1efe8;
+    --code-block-bg: #23262b;
+
+    /* 强调色 */
+    --accent: #0f766e;
+    --accent-hover: #115e59;
+    --accent-soft: rgba(15, 118, 110, 0.1);
+    --accent-border: rgba(15, 118, 110, 0.3);
+    --accent-mark: rgba(15, 118, 110, 0.24);
+    --on-accent: #ffffff;
+
+    /* 阴影 */
+    --shadow: 0 1px 2px rgba(31, 35, 40, 0.05);
+    --shadow-hover: 0 10px 28px -14px rgba(31, 35, 40, 0.35);
+}
+
+:root[data-theme="dark"] {
+    /* 背景与文字（深色） */
+    --theme: #15171a;
+    --page-bg: #15171a;
+    --entry: #1d2024;
+    --primary: #e3e5e8;
+    --secondary: #9aa1a9;
+    --tertiary: #3a3f46;
+    --content: #cfd3d8;
+    --border: #2a2e34;
+    --code-bg: #24282d;
+    --code-block-bg: #101214;
+
+    /* 强调色 */
+    --accent: #5eead4;
+    --accent-hover: #99f6e4;
+    --accent-soft: rgba(94, 234, 212, 0.12);
+    --accent-border: rgba(94, 234, 212, 0.32);
+    --accent-mark: rgba(94, 234, 212, 0.3);
+    --on-accent: #101315;
+
+    /* 阴影 */
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 12px 30px -14px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- 2. 基础 ---------- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+        "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei",
+        "Noto Sans SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+}
+
+/* 代码里的中文不要落到宋体 */
+code,
+pre,
+kbd,
+samp {
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", Menlo,
+        "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Microsoft YaHei UI", monospace;
+}
+
+::selection {
+    background: var(--accent-mark);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* 列表页背景：主题用的是 --code-bg，这里单独定义，免得和行内代码底色绑在一起 */
+.list {
+    background: var(--page-bg);
+}
+
+[data-theme="dark"] .list {
+    background: var(--page-bg);
+}
+
+/* ---------- 3. 导航 ---------- */
+.header {
+    border-bottom: 1px solid var(--border);
+}
+
+.menu a:hover,
+.menu .active {
+    color: var(--accent);
+}
+
+.menu .active {
+    text-decoration-color: var(--accent);
+}
+
+/* ---------- 4. 正文 ---------- */
+.md-content a:not(.anchor) {
+    color: var(--accent);
+    text-decoration-color: var(--accent-border);
+    text-decoration-thickness: 1px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.md-content a:not(.anchor):hover {
+    color: var(--accent-hover);
+    text-decoration-color: var(--accent);
+}
+
+.post-content {
+    line-height: 1.75;
+}
+
+.post-content h2 {
+    font-size: 28px;
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-content h3 {
+    font-size: 22px;
+}
+
+.post-content h4 {
+    font-size: 18px;
+}
+
+.md-content blockquote {
+    padding: 0.6rem 1rem;
+    background: var(--accent-soft);
+    border-inline-start: 0.3rem solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.md-content table th {
+    background: var(--code-bg);
+}
+
+.md-content hr {
+    background: var(--border);
+}
+
+/* ---------- 5. 列表卡片 ---------- */
+.post-entry {
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.post-entry:hover,
+.post-entry:focus-within {
+    transform: translateY(-3px);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-hover);
+}
+
+.post-entry .entry-header h2 {
+    font-size: 22px;
+    transition: color 0.15s ease;
+}
+
+.post-entry:hover .entry-header h2,
+.post-entry:focus-within .entry-header h2 {
+    color: var(--accent);
+}
+
+.entry-draft {
+    flex: none;
+    align-self: center;
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+/* 有封面的卡片：左边文字，右边缩略图 */
+.post-entry:has(.entry-cover):not(.tag-entry) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    column-gap: var(--gap);
+    align-items: center;
+}
+
+.post-entry:has(.entry-cover):not(.tag-entry) > .entry-cover {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+}
+
+.post-entry:has(.entry-cover):not(.tag-entry) > :not(.entry-cover):not(.entry-link) {
+    grid-column: 1;
+}
+
+.entry-cover img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: calc(var(--radius) - 4px);
+}
+
+.entry-cover figcaption {
+    color: var(--secondary);
+    font-size: 13px;
+}
+
+@media screen and (max-width: 600px) {
+    .post-entry:has(.entry-cover):not(.tag-entry) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .post-entry:has(.entry-cover):not(.tag-entry) > .entry-cover {
+        grid-column: 1;
+        grid-row: auto;
+        margin-bottom: 12px;
+    }
+}
+
+/* 文章页头图：过高的图裁到 400px */
+.post-single .entry-cover {
+    margin: 0 0 var(--content-gap);
+}
+
+.post-single .entry-cover img {
+    aspect-ratio: auto;
+    max-height: 400px;
+}
+
+/* ---------- 6. 首页 ---------- */
+.home-hero {
+    position: relative;
+    overflow: hidden;
+    margin: 4px 0 calc(var(--gap) * 1.5);
+    padding: 28px 28px 24px;
+    background: linear-gradient(120deg, var(--accent-soft), transparent 60%), var(--entry);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 4px);
+    box-shadow: var(--shadow);
+}
+
+.home-hero-body {
+    position: relative;
+    z-index: 1;
+}
+
+.home-hero h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.home-hero-content {
+    margin-top: 8px;
+    color: var(--secondary);
+    font-size: 16px;
+}
+
+.home-hero-content > :first-child {
+    margin-top: 0;
+}
+
+.home-hero-content > :last-child {
+    margin-bottom: 0;
+}
+
+.home-hero .social-icons {
+    margin-top: 10px;
+}
+
+.home-hero .social-icons a {
+    padding: 8px 12px 8px 0;
+}
+
+.home-hero .social-icons a svg {
+    height: 22px;
+    width: 22px;
+}
+
+.home-hero-avatar {
+    position: relative;
+    z-index: 1;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 12px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--entry);
+    box-shadow: var(--shadow);
+}
+
+/* 右下角的装饰波形 */
+.home-hero-wave {
+    position: absolute;
+    right: -20px;
+    bottom: -10px;
+    width: 380px;
+    max-width: 60%;
+    height: auto;
+    color: var(--accent);
+    opacity: 0.22;
+    pointer-events: none;
+}
+
+.home-section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--gap);
+    margin: 0 2px 14px;
+}
+
+.home-section-header h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--secondary);
+}
+
+.home-section-header a {
+    font-size: 14px;
+    color: var(--accent);
+}
+
+.home-section-header a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+/* ---------- 7. 文章页附属元素 ---------- */
+details.toc {
+    border-color: var(--border);
+}
+
+.toc a:hover {
+    color: var(--accent);
+}
+
+.post-tags a {
+    padding: 0 14px;
+    font-size: 13px;
+    line-height: 30px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: transparent;
+    border-radius: 999px;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.post-tags a:hover {
+    color: var(--on-accent);
+    background: var(--accent);
+}
+
+.terms-tags a {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.terms-tags a:hover {
+    color: var(--on-accent);
+    background: var(--accent);
+}
+
+.paginav a:hover {
+    background: var(--accent-soft);
+}
+
+.share-buttons a {
+    color: var(--secondary);
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.share-buttons a:hover {
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.pagination a {
+    color: var(--primary);
+    background: var(--entry);
+    border: 1px solid var(--border);
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.pagination a:hover {
+    color: var(--on-accent);
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.searchbox input {
+    font-weight: 500;
+    background: var(--entry);
+    border-color: var(--border);
+}
+
+.searchbox input:focus {
+    border-color: var(--accent);
+}
+
+.searchResults li:hover,
+.searchResults li:focus-within {
+    border-color: var(--accent-border);
+}
+
+/* ---------- 8. 页脚与回到顶部 ---------- */
+.footer a:hover {
+    color: var(--accent);
+}
+
+.top-link {
+    color: var(--secondary);
+    background: var(--entry);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.top-link:hover {
+    color: var(--accent);
+    border-color: var(--accent-border);
+}
+
+/* ---------- 9. 公式（KaTeX） ---------- */
+.katex {
+    font-size: 1.06em;
+}
+
+/* 过长的公式在窄屏上横向滚动，不撑破页面 */
+.katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0;
+}
+
+/* ---------- 10. 评论（giscus） ---------- */
+.giscus-comments {
+    margin-top: 32px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.comments-hint {
+    margin-top: 32px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--secondary);
+    background: var(--code-bg);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+}
+
+/* ---------- 11. 尊重"减少动态效果" ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .post-entry,
+    .post-entry:hover,
+    .post-entry:focus-within,
+    .share-buttons a:hover {
+        transform: none;
+        transition: none;
+    }
+}
