@@ -70,6 +70,7 @@ hugo new content --kind posts "posts/文章名称/index.md"
 | 首页布局（问候区 + 文章列表） | `layouts/home.html` |
 | 公式的加载规则 | `layouts/_partials/extend_head.html` |
 | 评论 | `layouts/_partials/comments.html` 和 `hugo.yml` 的 `params.comments` |
+| 文章底部的分享区（只有"复制链接"和系统分享） | `layouts/_partials/share_icons.html` |
 | 关于页内容 | `content/about/_index.md` |
 | 示例文章（可删除或改写） | `content/posts/first-post/index.md` |
 | 新文章的默认字段 | `archetypes/posts.md` |

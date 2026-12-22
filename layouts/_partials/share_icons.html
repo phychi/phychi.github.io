@@ -1,0 +1,85 @@
+{{- /* 分享区：主题自带的 7 个按钮（X、LinkedIn、Reddit、Facebook、WhatsApp、Telegram、HN）在国内打不开，
+       这里只留"复制链接"，以及系统分享（navigator.share，可用时才显示，常见于 iPhone 和安卓浏览器）。
+       某篇文章不想显示分享区，在 front matter 里写 disableShare: true。 */ -}}
+<ul class="share-buttons">
+    <li>
+        <button type="button" class="share-action" id="share-copy" data-url="{{ .Permalink }}">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span class="share-action-label" aria-live="polite">复制链接</span>
+        </button>
+    </li>
+    <li>
+        <button type="button" class="share-action" id="share-native" data-url="{{ .Permalink }}" data-title="{{ .Title | plainify }}" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="M8.59 13.51l6.83 3.98" />
+                <path d="M15.41 6.51l-6.82 3.98" />
+            </svg>
+            <span class="share-action-label">分享</span>
+        </button>
+    </li>
+</ul>
+<script>
+    (function () {
+        var copy = document.getElementById("share-copy");
+        var native = document.getElementById("share-native");
+        if (!copy) return;
+
+        var label = copy.querySelector(".share-action-label");
+        var original = label.textContent;
+        var timer = 0;
+
+        function flash(text) {
+            label.textContent = text;
+            copy.classList.add("is-done");
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                label.textContent = original;
+                copy.classList.remove("is-done");
+            }, 1800);
+        }
+
+        // 备用方案：非 HTTPS 环境（局域网 IP 预览）下 Clipboard API 不可用
+        function legacyCopy(text) {
+            var area = document.createElement("textarea");
+            area.value = text;
+            area.setAttribute("readonly", "");
+            area.style.position = "fixed";
+            area.style.top = "-100px";
+            document.body.appendChild(area);
+            area.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(area);
+            return ok;
+        }
+
+        copy.addEventListener("click", function () {
+            var url = copy.getAttribute("data-url");
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url).then(
+                    function () { flash("已复制"); },
+                    function () { flash(legacyCopy(url) ? "已复制" : "复制失败"); }
+                );
+            } else {
+                flash(legacyCopy(url) ? "已复制" : "复制失败");
+            }
+        });
+
+        // 系统分享面板，iPhone 上里面有微信；用户取消时 promise 会 reject，忽略即可
+        if (native && typeof navigator.share === "function") {
+            native.hidden = false;
+            native.addEventListener("click", function () {
+                navigator.share({
+                    title: native.getAttribute("data-title"),
+                    url: native.getAttribute("data-url")
+                }).catch(function () { });
+            });
+        }
+    })();
+</script>

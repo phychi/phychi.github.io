@@ -384,14 +384,41 @@ details.toc {
     background: var(--accent-soft);
 }
 
-.share-buttons a {
-    color: var(--secondary);
-    transition: color 0.15s ease, transform 0.15s ease;
+/* 分享区只有"复制链接"和系统分享两个按钮（share_icons.html 已覆盖主题自带的 7 个） */
+.share-buttons {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
 }
 
-.share-buttons a:hover {
+.share-buttons .share-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--secondary);
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.share-buttons .share-action[hidden] {
+    display: none;
+}
+
+.share-buttons .share-action:hover {
     color: var(--accent);
-    transform: translateY(-2px);
+    border-color: var(--accent-border);
+}
+
+.share-buttons .share-action.is-done {
+    color: var(--on-accent);
+    background: var(--accent);
+    border-color: var(--accent);
 }
 
 .pagination a {
@@ -472,8 +499,7 @@ details.toc {
 @media (prefers-reduced-motion: reduce) {
     .post-entry,
     .post-entry:hover,
-    .post-entry:focus-within,
-    .share-buttons a:hover {
+    .post-entry:focus-within {
         transform: none;
         transition: none;
     }
