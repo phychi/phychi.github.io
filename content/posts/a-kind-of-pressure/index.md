@@ -7,7 +7,7 @@ categories:
   - 随笔
 tags:
   - 记录
-draft: true
+draft: false
 ShowToc: false
 TocOpen: false
 comments: false
