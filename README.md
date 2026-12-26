@@ -4,7 +4,7 @@
 
 - 线上站点：<https://phychi.github.io/>
 - 源码仓库：<https://github.com/phychi/phychi.github.io>
-- 当前 Hugo 版本：`0.172.4`（本机与 GitHub Actions 保持一致）
+- 当前 Hugo 版本：`0.173.1`（本机与 GitHub Actions 保持一致）
 
 ## 本地环境
 
@@ -153,4 +153,4 @@ git push
 
 如果新版本与 PaperMod 主题不兼容，把 `.github/workflows/hugo.yml` 里的 `hugo-version` 改回旧版本号再推送即可回滚线上构建；本机对应装回旧版扩展包即可。
 
-已知 `0.172.4` 与当前 PaperMod 版本构建正常（2026-12-20 验证）。
+已知 `0.173.1` 与当前 PaperMod 版本构建正常（2026-12-26 验证）。
